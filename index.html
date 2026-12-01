@@ -1,0 +1,1032 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f2eeec">
+<title>Pubs Noël Arnaud Tsamère</title>
+<link rel="icon" href="media/icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;700&family=Montserrat:ital,wght@0,700;0,800;1,800&display=swap">
+<style>
+/* Couleurs et polices du site motorsport-academy.fr (theme.css) : fond chaud #F2EEEC, blanc, noir #0F0F0F, orange
+   #ED6C1D, titres Montserrat 800 italique en capitales, texte Host Grotesk, boutons arrondis de 8 px. Pas d'en-tête de
+   site (retour de Mathys) : l'accueil est la vidéo d'explication (src-explication) et un bouton. Mobile d'abord. */
+:root {
+  color-scheme: light;
+  --fond: #f2eeec;
+  --blanc: #ffffff;
+  --noir: #0f0f0f;
+  --orange: #ed6c1d;
+  --orange-fonce: #a64c14;
+  --orange-clair: #fef3ec;
+  --gris-100: #f9f7f6;
+  --gris-300: #dad6d4;
+  --gris-500: #a09893;
+  --gris-600: #837973;
+  --gris-700: #625b56;
+  --f-titre: "Montserrat", "Arial Black", system-ui, sans-serif;
+  --f-texte: "Host Grotesk", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --rayon: 8px;
+  --clavier: 0px;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+html { height: 100%; box-sizing: border-box; }
+body { height: 100%; margin: 0; padding: 0; overflow: hidden; background: var(--fond); color: var(--noir); font: 15px/1.45 var(--f-texte); -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; padding: 0; -webkit-tap-highlight-color: transparent; }
+button:focus-visible, textarea:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+svg { display: block; }
+.g { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.borne { max-width: 560px; margin: 0 auto; }
+.ecran { height: 100%; }
+.defile { height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.titre-msa { font: italic 800 22px/1.08 var(--f-titre); text-transform: uppercase; margin: 0; letter-spacing: 0; }
+.titre-msa em { font-style: inherit; color: var(--orange); }
+
+/* accueil : la vidéo d'explication, puis le bouton */
+.accueil { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 10px; padding-block: 10px 14px; }
+.ac-haut { display: flex; }
+.ac-haut .b-icone { background: var(--blanc); }
+.ac-bas { display: grid; gap: 10px; }
+.ac-bas .btn { min-height: 56px; font-size: 18px; }
+.ac-ligne { display: flex; justify-content: space-between; align-items: center; gap: 12px; color: var(--gris-600); font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.ac-lien { color: var(--noir); font: 700 14px/1.2 var(--f-titre); text-decoration: underline; text-underline-offset: 3px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 18px; border-radius: var(--rayon); font: 700 16px/1.1 var(--f-titre); }
+.btn--orange { background: var(--orange); color: #fff; }
+.btn--orange:hover { background: var(--orange-fonce); }
+.btn--noir { background: var(--noir); color: #fff; }
+.btn--plein { width: 100%; }
+.section { padding-block: 18px 6px; }
+.section .titre-msa { margin-bottom: 6px; }
+.note { margin: 0; padding: 10px 12px; border-radius: var(--rayon); background: var(--orange-clair); color: var(--orange-fonce); font-size: 13.5px; }
+.b-icone { width: 40px; height: 40px; border-radius: var(--rayon); display: grid; place-items: center; position: relative; }
+.b-icone svg { width: 22px; height: 22px; }
+.b-icone .pastille { position: absolute; top: -4px; right: -4px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; background: var(--orange); color: #fff; font-size: 11px; font-weight: 700; display: grid; place-items: center; }
+
+.etat { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 4px; font: italic 800 11px/1 var(--f-titre); text-transform: uppercase; letter-spacing: 0.02em; white-space: nowrap; border: 1px solid var(--gris-300); color: var(--gris-600); background: var(--blanc); }
+.etat--ok { background: var(--orange); border-color: var(--orange); color: #fff; }
+.etat--revoir { background: var(--orange-clair); border-color: var(--orange); color: var(--orange-fonce); }
+.etat--non { background: var(--noir); border-color: var(--noir); color: #fff; }
+
+/* lecture */
+.lecture { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 10px; padding-block: 10px 12px; }
+.lx-haut { display: grid; gap: 8px; }
+.segments { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+.segments button { height: 14px; display: grid; align-items: center; }
+.segments button span { display: block; height: 4px; border-radius: 2px; background: var(--gris-300); transform: skewX(-18deg); }
+.segments button.ok span { background: var(--orange); }
+.segments button.revoir span { background: #f4ad80; }
+.segments button.non span { background: var(--gris-700); }
+.segments button[aria-current="true"] span { height: 7px; }
+.segments button[aria-current="true"]:not(.ok):not(.revoir):not(.non) span { background: var(--noir); }
+.lx-ligne { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 10px; align-items: center; }
+.lx-ligne .b-icone { background: var(--blanc); }
+.lx-titre { min-width: 0; }
+.lx-titre .titre-msa { font-size: 19px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lx-titre p { margin: 1px 0 0; color: var(--gris-700); font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.scene { position: relative; container-type: size; min-height: 0; display: grid; place-items: center; }
+.carte {
+  position: relative; width: min(100cqw, 100cqh * 9 / 16); height: min(100cqh, 100cqw * 16 / 9);
+  border-radius: 16px; overflow: hidden; background: var(--noir) center / cover no-repeat; touch-action: none;
+  user-select: none; -webkit-user-select: none; will-change: transform; cursor: pointer; box-shadow: 0 10px 30px rgba(55, 51, 47, 0.22);
+}
+.carte video { width: 100%; height: 100%; object-fit: contain; display: block; pointer-events: none; }
+.grand {
+  position: absolute; left: 50%; top: 50%; width: 78px; height: 78px; margin: -39px 0 0 -39px; border-radius: 50%;
+  background: var(--orange); color: #fff; display: grid; place-items: center; pointer-events: none; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+.grand svg { width: 34px; height: 34px; }
+.chargement { position: absolute; left: 50%; top: 50%; width: 38px; height: 38px; margin: -19px 0 0 -19px; border-radius: 50%; border: 3px solid rgba(255,255,255,0.3); border-top-color: #fff; animation: tourne 0.8s linear infinite; pointer-events: none; }
+@keyframes tourne { to { transform: rotate(360deg); } }
+.tampon { position: absolute; top: 28px; padding: 8px 16px; font: italic 800 24px/1 var(--f-titre); text-transform: uppercase; opacity: 0; pointer-events: none; }
+.tampon span { position: relative; z-index: 1; }
+.tampon::before { content: ""; position: absolute; inset: 0; transform: skewX(-18deg); border-radius: 3px; }
+.tampon--ok { left: 22px; color: #fff; } .tampon--ok::before { background: var(--orange); }
+.tampon--non { right: 22px; color: #fff; } .tampon--non::before { background: var(--noir); }
+.tampon--revoir { left: 50%; top: auto; bottom: 34px; transform: translateX(-50%); color: var(--orange); white-space: nowrap; } .tampon--revoir::before { background: var(--blanc); }
+
+.decision { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) 52px minmax(0, 1.25fr); gap: 6px; }
+.d { min-height: 54px; border-radius: var(--rayon); display: flex; align-items: center; justify-content: center; gap: 6px; font: 700 14.5px/1 var(--f-titre); white-space: nowrap; transition: transform 120ms ease; }
+.d svg { width: 20px; height: 20px; flex: none; }
+.d:active { transform: scale(0.96); }
+.d--non { background: var(--noir); color: #fff; }
+.d--revoir { background: var(--blanc); color: var(--noir); border: 1.5px solid var(--noir); }
+.d--bulle { background: var(--blanc); color: var(--noir); border: 1px solid var(--gris-300); position: relative; }
+.d--bulle svg { width: 22px; height: 22px; }
+.d--ok { background: var(--orange); color: #fff; }
+.d[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--fond), 0 0 0 4px var(--orange); }
+.d:disabled { opacity: 0.35; cursor: default; }
+.d--bulle .pastille { position: absolute; top: -6px; right: -6px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: var(--orange); color: #fff; font: 700 11px/20px var(--f-texte); text-align: center; }
+.aide-clavier { display: none; margin: 8px 0 0; text-align: center; color: var(--gris-600); font-size: 12px; }
+@media (hover: hover) and (pointer: fine) { .aide-clavier { display: block; } .d--revoir:hover, .d--bulle:hover { background: var(--gris-100); } .d--non:hover { background: #2c2a28; } .d--ok:hover { background: var(--orange-fonce); } }
+
+/* toast */
+.toast { position: fixed; left: 50%; bottom: calc(86px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 30; width: max-content; max-width: calc(100% - 32px); display: flex; align-items: center; gap: 14px; padding: 10px 10px 10px 16px; border-radius: var(--rayon); background: var(--noir); color: #fff; font-weight: 500; box-shadow: 0 8px 26px rgba(0,0,0,0.25); }
+.toast button { padding: 7px 12px; border-radius: 6px; background: var(--orange); color: #fff; font: 700 13px/1 var(--f-titre); }
+.toast.seul { padding: 12px 16px; }
+
+/* feuille des commentaires */
+.voile { position: fixed; inset: 0; z-index: 40; background: rgba(15, 15, 15, 0.45); }
+.feuille {
+  position: fixed; left: 0; right: 0; bottom: var(--clavier); z-index: 50; margin: 0 auto; max-width: 560px;
+  max-height: calc(100% - 56px - var(--clavier)); display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto;
+  background: var(--blanc); border-radius: 20px 20px 0 0; box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.18);
+  padding: 0 max(16px, env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+  transition: transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.feuille.fermee { transform: translateY(105%); }
+.poignee { display: grid; place-items: center; height: 22px; touch-action: none; cursor: grab; }
+.poignee span { width: 40px; height: 5px; border-radius: 3px; background: var(--gris-300); }
+.fe-tete { display: grid; grid-template-columns: minmax(0, 1fr) 40px; gap: 12px; align-items: start; padding-bottom: 10px; }
+.fe-tete .titre-msa { font-size: 20px; }
+.fe-tete p { margin: 3px 0 0; color: var(--gris-700); font-size: 13.5px; }
+.fe-tete .b-icone { background: var(--gris-100); }
+.fe-fil { overflow-y: auto; min-height: 40px; overscroll-behavior: contain; }
+.fe-comm { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 10px; padding: 12px 0; border-top: 1px solid var(--gris-300); }
+.fe-comm img { width: 30px; height: 30px; border-radius: 50%; background: var(--gris-300); }
+.fe-tete-comm { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; }
+.fe-nom { font-weight: 700; font-size: 14px; }
+.fe-date { color: var(--gris-600); font-size: 12px; }
+.fe-temps { padding: 2px 8px; border-radius: 4px; background: var(--orange-clair); color: var(--orange-fonce); font: 700 12px/1.4 var(--f-texte); font-variant-numeric: tabular-nums; }
+.fe-texte { margin: 3px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.fe-comm.traite .fe-texte { color: var(--gris-600); text-decoration: line-through; }
+.fe-actions { display: flex; gap: 16px; margin-top: 6px; }
+.fe-actions button { color: var(--gris-600); font-size: 12.5px; font-weight: 500; padding: 2px 0; }
+.fe-actions button.danger { color: #c0392b; }
+.fe-vide { margin: 0; padding: 14px 0; color: var(--gris-600); border-top: 1px solid var(--gris-300); font-size: 14px; }
+.fe-form { display: grid; gap: 8px; padding-top: 10px; border-top: 1px solid var(--gris-300); }
+.fe-moment { display: flex; align-items: center; gap: 8px; min-height: 26px; font-size: 13px; color: var(--gris-700); }
+.puce-temps { display: inline-flex; align-items: center; gap: 2px; padding: 2px 2px 2px 9px; border-radius: 4px; background: var(--orange-clair); color: var(--orange-fonce); font-weight: 700; font-variant-numeric: tabular-nums; }
+.puce-temps button { width: 22px; height: 22px; display: grid; place-items: center; font-size: 16px; line-height: 1; color: var(--orange-fonce); }
+.lien { color: var(--gris-700); text-decoration: underline; font-size: 13px; }
+.fe-saisie { display: grid; grid-template-columns: minmax(0, 1fr) 46px; gap: 8px; align-items: end; }
+.fe-saisie textarea { width: 100%; min-height: 46px; max-height: 140px; resize: none; padding: 12px 14px; border-radius: var(--rayon); border: 1px solid var(--gris-300); background: var(--gris-100); color: var(--noir); font: 16px/1.35 var(--f-texte); }
+.fe-saisie textarea::placeholder { color: var(--gris-500); }
+.fe-envoyer { width: 46px; height: 46px; border-radius: var(--rayon); background: var(--orange); color: #fff; display: grid; place-items: center; }
+.fe-envoyer svg { width: 20px; height: 20px; }
+.fe-envoyer:disabled { background: var(--gris-300); color: #fff; cursor: default; }
+.fe-passer { padding: 10px; color: var(--gris-700); font: 700 14px/1 var(--f-titre); text-align: center; }
+
+/* bilan et suivi */
+.barre-retour .borne { display: flex; align-items: center; height: 58px; }
+.barre-retour .b-icone { background: var(--blanc); }
+.compteurs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.lignes { display: grid; gap: 8px; }
+.ligne { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 12px; align-items: center; text-align: left; padding: 8px 14px 8px 8px; border-radius: var(--rayon); background: var(--blanc); width: 100%; }
+.ligne-img { width: 52px; aspect-ratio: 4 / 5; border-radius: 6px; background: var(--gris-300) center 30% / cover no-repeat; }
+.ligne-mil { min-width: 0; display: grid; gap: 4px; justify-items: start; }
+.ligne-nom { font: 700 15px/1.2 var(--f-titre); }
+.ligne-qui { color: var(--gris-600); font-size: 12.5px; }
+.ligne-comm { color: var(--gris-700); font-size: 13px; display: inline-flex; gap: 5px; align-items: center; font-variant-numeric: tabular-nums; }
+.ligne-comm svg { width: 18px; height: 18px; }
+.su-perso { background: var(--blanc); border-radius: var(--rayon); padding: 14px; display: grid; gap: 12px; }
+.su-tete { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 10px; align-items: center; }
+.su-tete img { width: 36px; height: 36px; border-radius: 50%; background: var(--gris-300); }
+.su-nom { font: 700 16px/1.2 var(--f-titre); }
+.su-info { color: var(--gris-600); font-size: 12.5px; }
+.su-ligne { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; align-items: center; padding-top: 10px; border-top: 1px solid var(--gris-300); }
+.su-v { font-weight: 700; font-size: 14px; }
+.su-jauge { grid-column: 1 / -1; height: 6px; border-radius: 3px; background: var(--gris-100); box-shadow: inset 0 0 0 1px var(--gris-300); overflow: hidden; }
+.su-jauge span { display: block; height: 100%; background: var(--orange); border-radius: 3px; }
+.su-detail { grid-column: 1 / -1; color: var(--gris-700); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.su-journal summary { cursor: pointer; font: 700 14px/1.2 var(--f-titre); padding-top: 10px; border-top: 1px solid var(--gris-300); }
+.su-journal ol { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; font-size: 13px; color: var(--gris-700); }
+.su-journal time { color: var(--gris-600); font-variant-numeric: tabular-nums; margin-right: 6px; }
+.su-vide { background: var(--blanc); border-radius: var(--rayon); padding: 16px; color: var(--gris-700); margin: 0; }
+.prive { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; color: var(--gris-600); font-size: 12.5px; }
+.prive svg { width: 15px; height: 15px; }
+
+@media (prefers-reduced-motion: reduce) { .feuille, .d { transition: none; } .chargement { animation-duration: 2s; } }
+
+/* écran prénom (version hors claude.ai : on entre juste son prénom) */
+.prenom { display: grid; align-content: center; padding-block: 24px; }
+.pr-boite { display: grid; gap: 12px; }
+.pr-sur { font: italic 800 15px/1 var(--f-titre); text-transform: uppercase; color: var(--orange); letter-spacing: 0.04em; }
+.pr-titre { font-size: 42px; }
+.pr-texte { margin: 0; color: var(--gris-700); font-size: 16px; max-width: 34ch; }
+#pr-form { display: grid; gap: 10px; margin-top: 10px; }
+.pr-label { font-weight: 700; font-size: 14px; }
+#pr-champ { height: 56px; border-radius: var(--rayon); border: 1px solid var(--gris-300); background: var(--blanc); padding: 0 16px; font: 18px/1 var(--f-texte); color: var(--noir); }
+#pr-champ:focus-visible { outline: 2px solid var(--orange); outline-offset: 1px; }
+.ac-haut { justify-content: space-between; align-items: center; min-height: 40px; }
+.ac-salut { display: flex; align-items: baseline; gap: 8px; font-weight: 700; font-size: 15px; }
+.ac-salut button { color: var(--gris-600); font-size: 13px; font-weight: 500; text-decoration: underline; }
+.fe-initiale { width: 30px; height: 30px; border-radius: 50%; background: var(--noir); color: #fff; display: grid; place-items: center; font: 800 13px/1 var(--f-titre); }
+.su-initiale { width: 36px; height: 36px; background: var(--orange); font-size: 15px; }
+</style>
+</head>
+<body>
+
+
+<div class="ecran prenom g" id="prenom" hidden>
+  <div class="borne pr-boite" style="width:100%">
+    <div class="pr-sur">Pubs Noël · Arnaud Tsamère</div>
+    <h1 class="titre-msa pr-titre">Bonjour <em>!</em></h1>
+    <p class="pr-texte">Votre prénom, pour que Mathys sache qui a donné quel avis. Rien d'autre à remplir.</p>
+    <form id="pr-form">
+      <label class="pr-label" for="pr-champ">Prénom</label>
+      <input id="pr-champ" name="prenom" autocomplete="given-name" maxlength="40" placeholder="Ex. : Sylvain" enterkeyhint="go">
+      <button type="submit" class="btn btn--orange btn--plein" id="pr-ok">Continuer</button>
+    </form>
+  </div>
+</div>
+
+<div class="ecran accueil g" id="accueil" hidden>
+  <div class="borne ac-haut" style="width:100%">
+    <div class="ac-salut"><span id="ac-bonjour"></span><button type="button" id="ac-changer">Changer</button></div>
+    <button type="button" class="b-icone" id="b-suivi" hidden aria-label="Suivi des vues (visible par vous seul)"><span data-icone="oeil"></span><span class="pastille" id="suivi-nb" hidden></span></button>
+  </div>
+  <div class="scene">
+    <div class="carte" id="ac-carte">
+      <video id="ac-video" src="media/explication.mp4" poster="media/explication.jpg" playsinline muted autoplay preload="auto"></video>
+      <div class="grand" id="ac-grand" hidden></div>
+    </div>
+  </div>
+  <div class="borne ac-bas" style="width:100%">
+    <button type="button" class="btn btn--orange btn--plein" id="ac-cta">Commencer</button>
+    <div class="ac-ligne"><span id="ac-avance"></span><button type="button" class="ac-lien" id="ac-versions">Voir les 6 versions</button></div>
+    <p class="note" id="ac-note" hidden></p>
+  </div>
+</div>
+
+<div class="ecran lecture g" id="lecture" hidden>
+  <div class="borne lx-haut" style="width:100%">
+    <div class="segments" id="segments" aria-label="Versions"></div>
+    <div class="lx-ligne">
+      <button type="button" class="b-icone" id="b-bilan" aria-label="Toutes les versions" data-icone="grille"></button>
+      <div class="lx-titre"><h1 class="titre-msa" id="lx-titre"></h1><p id="lx-accroche"></p></div>
+      <span class="etat" id="lx-etat">À voir</span>
+    </div>
+  </div>
+  <div class="scene" id="scene">
+    <div class="carte" id="carte">
+      <video id="video" playsinline preload="auto"></video>
+      <div class="tampon tampon--ok" id="t-ok"><span>Validée</span></div>
+      <div class="tampon tampon--non" id="t-non"><span>Non</span></div>
+      <div class="tampon tampon--revoir" id="t-revoir"><span>À revoir</span></div>
+      <div class="grand" id="grand"></div>
+      <div class="chargement" id="chargement" hidden></div>
+    </div>
+  </div>
+  <div class="borne" style="width:100%">
+    <nav class="decision" aria-label="Votre avis">
+      <button type="button" class="d d--non" id="d-non" aria-pressed="false"><span data-icone="non"></span>Non</button>
+      <button type="button" class="d d--revoir" id="d-revoir" aria-pressed="false"><span data-icone="revoir"></span>À revoir</button>
+      <button type="button" class="d d--bulle" id="d-comm" aria-label="Commenter"><span data-icone="bulle"></span><span class="pastille" id="pastille" hidden></span></button>
+      <button type="button" class="d d--ok" id="d-ok" aria-pressed="false"><span data-icone="valider"></span>Valider</button>
+    </nav>
+    <p class="aide-clavier">Clavier : ← non · ↑ à revoir · → valider · C commenter · espace lecture</p>
+  </div>
+</div>
+
+<div class="ecran" id="bilan" hidden>
+  <div class="defile">
+    <div class="barre-retour"><div class="borne g">
+      <button type="button" class="b-icone" data-retour aria-label="Retour à l'accueil" data-icone="retour"></button>
+      <span style="width:40px"></span>
+    </div></div>
+    <div class="borne g">
+      <section class="section">
+        <h1 class="titre-msa" id="bi-titre">Bilan</h1>
+        <div class="compteurs" id="bi-compteurs"></div>
+      </section>
+      <div class="lignes" id="bi-lignes"></div>
+      <div style="padding-block:16px 32px"><button type="button" class="btn btn--noir btn--plein" id="bi-reprendre">Revoir les vidéos</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="ecran" id="suivi" hidden>
+  <div class="defile">
+    <div class="barre-retour"><div class="borne g">
+      <button type="button" class="b-icone" data-retour aria-label="Retour à l'accueil" data-icone="retour"></button>
+      <span style="width:40px"></span>
+    </div></div>
+    <div class="borne g">
+      <section class="section">
+        <h1 class="titre-msa">Suivi <em>des vues</em></h1>
+        <span class="prive"><span data-icone="cadenas"></span>Visible par vous seul</span>
+      </section>
+      <div class="lignes" id="su-liste" style="padding-bottom:32px"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden><span id="toast-texte"></span><button type="button" id="toast-annuler">Annuler</button></div>
+<div class="voile" id="voile" hidden></div>
+<section class="feuille fermee" id="feuille" hidden role="dialog" aria-modal="true" aria-labelledby="fe-titre">
+  <div class="poignee" id="poignee"><span></span></div>
+  <header class="fe-tete">
+    <div><h2 class="titre-msa" id="fe-titre">Commentaires</h2><p id="fe-sous"></p></div>
+    <button type="button" class="b-icone" id="fe-fermer" aria-label="Fermer" data-icone="bas"></button>
+  </header>
+  <div class="fe-fil" id="fe-fil"></div>
+  <form class="fe-form" id="fe-form">
+    <div class="fe-moment" id="fe-moment"></div>
+    <div class="fe-saisie">
+      <textarea id="fe-champ" rows="1" placeholder="Votre commentaire"></textarea>
+      <button type="submit" class="fe-envoyer" id="fe-envoyer" aria-label="Envoyer" disabled data-icone="envoyer"></button>
+    </div>
+    <button type="button" class="fe-passer" id="fe-passer" hidden>Continuer sans commentaire</button>
+  </form>
+</section>
+
+<script>
+// Visionneuse des pubs Noël (Motorsport Academy). Hébergée hors de claude.ai pour que tout le monde y accède avec
+// son prénom, sans compte. Données : projet Supabase d'AdPilot, fonctions visionneuse_* (voir base.sql) appelées avec la
+// clé publique ; les tables sont fermées en accès direct. Suivi des vues lisible seulement avec le code secret de Mathys.
+const SUPA = "https://hjqjhnomqokewccuvend.supabase.co/rest/v1/rpc/";
+const CLE = "sb_publishable_Rsbkhd7leziPqFGQ74whZg_cEzXAvmW";
+const VERSIONS = [
+  { id: "v1", n: 1, nom: "Sans accroche", accroche: "Direct : « C'est Tsamère Noël ! », puis le cadeau tout trouvé.", duree: "27 s", video: "media/v1.mp4", poster: "media/v1.jpg" },
+  { id: "v2", n: 2, nom: "Cadeau vide", accroche: "« Qu'est-ce qu'il y a dans ce cadeau ? Il n'y a rien, c'est du carton ! »", duree: "30 s", video: "media/v2.mp4", poster: "media/v2.jpg" },
+  { id: "v3", n: 3, nom: "Clochettes", accroche: "Il essaie de faire les cloches des rennes, et il n'y arrive pas.", duree: "32 s", video: "media/v3.mp4", poster: "media/v3.jpg" },
+  { id: "v4", n: 4, nom: "Pompon", accroche: "« Non, le pompon, je vais le laisser comme ça, comme un con. »", duree: "31 s", video: "media/v4.mp4", poster: "media/v4.jpg" },
+  { id: "v5", n: 5, nom: "Vrai cadeau", accroche: "Version courte : le cadeau vide, puis le vrai cadeau, un stage de pilotage.", duree: "22 s", video: "media/v5.mp4", poster: "media/v5.jpg" },
+  { id: "v6", n: 6, nom: "Cadeau vide B-roll", accroche: "Le cadeau vide, avec les voitures à l'image quand il en parle.", duree: "30 s", video: "media/v6.mp4", poster: "media/v6.jpg" },
+];
+const ETATS = { ok: "Validée", revoir: "À revoir", non: "Refusée" };
+
+/* ---------- icônes ---------- */
+const ICONES = {
+  valider: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  non: '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',
+  revoir: '<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4.5v4.8h4.8"/>',
+  bulle: '<path d="M20.5 11.5a8 8 0 0 1-11.7 7.1L4 19.8l1.2-4.4a8 8 0 1 1 15.3-3.9z"/>',
+  lecture: '<path d="M8.5 5.6v12.8L19 12z" fill="currentColor" stroke="none"/>',
+  rejouer: '<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4.5v4.8h4.8"/>',
+  grille: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.4"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.4"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.4"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.4"/>',
+  bas: '<path d="M6 9.5l6 6 6-6"/>',
+  retour: '<path d="M15 5.5L8.5 12l6.5 6.5"/>',
+  envoyer: '<path d="M12 19V5.5M6 11l6-6 6 6"/>',
+  oeil: '<path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
+  cadenas: '<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/>',
+};
+const svg = (nom) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONES[nom]}</svg>`;
+document.querySelectorAll("[data-icone]").forEach((el) => { el.innerHTML = svg(el.dataset.icone); });
+
+/* ---------- petits outils ---------- */
+const $ = (id) => document.getElementById(id);
+const lire = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const ecrire = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { /* navigation privée */ } };
+const fmt = (s) => { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+const dateCourte = (iso) => { try { return new Date(iso).toLocaleString("fr-FR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); } catch (e) { return ""; } };
+const attendre = (ms) => new Promise((r) => setTimeout(r, ms));
+const version = (id) => VERSIONS.find((v) => v.id === id);
+const fondImage = (el, url) => { el.style.backgroundImage = url ? `url("${url}")` : ""; };
+const uuid = () => (crypto.randomUUID ? crypto.randomUUID() : "10000000-1000-4000-8000-100000000000".replace(/[018]/g, (c) => (c ^ (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (c / 4)))).toString(16)));
+async function rpc(nom, params) {
+  const r = await fetch(SUPA + nom, { method: "POST", headers: { apikey: CLE, "Content-Type": "application/json" }, body: JSON.stringify(params || {}) });
+  if (!r.ok) { let m = ""; try { m = (await r.json()).message; } catch (e) { /* vide */ } throw new Error(m || "erreur " + r.status); }
+  const t = await r.text();
+  return t ? JSON.parse(t) : null;
+}
+
+/* ---------- état ---------- */
+let personne = lire("visionneuse-personne");
+if (!personne) { personne = uuid(); ecrire("visionneuse-personne", personne); }
+const S = {
+  ecran: "", courante: null, nom: lire("visionneuse-nom") || "", code: lire("visionneuse-code") || "", proprio: false,
+  mesAvis: {}, avisTous: [], comms: [], suivi: [],
+  feuille: null, tFige: null, confirme: null, anime: false, hashIgnore: null, enLigne: false,
+};
+const video = $("video"), carte = $("carte"), acVideo = $("ac-video");
+const reduit = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const appareil = matchMedia("(pointer: coarse)").matches ? "téléphone" : "ordinateur";
+const etatDe = (id) => S.mesAvis[id] || null;
+const commsDe = (id) => S.comms.filter((c) => c.version === id)
+  .sort((a, b) => (a.t == null) - (b.t == null) || (a.t ?? 0) - (b.t ?? 0) || String(a.cree).localeCompare(String(b.cree)));
+function puceEtat(e) {
+  const p = document.createElement("span");
+  p.className = "etat" + (e ? " etat--" + e : "");
+  p.textContent = e ? ETATS[e] : "À voir";
+  return p;
+}
+
+/* ---------- données ---------- */
+async function charger() {
+  try {
+    const d = await rpc("visionneuse_donnees", { p_personne: personne });
+    S.mesAvis = {}; S.avisTous = d.avis || [];
+    for (const a of S.avisTous) if (a.moi) S.mesAvis[a.version] = a.etat;
+    S.comms = (d.commentaires || []).map((c) => ({ ...c, t: typeof c.t === "number" ? c.t : null }));
+    S.enLigne = true;
+    toutRendre();
+  } catch (e) {
+    if (S.enLigne) toast("Connexion perdue. Les avis se rechargent dès qu'elle revient.");
+    S.enLigne = false;
+  }
+}
+setInterval(() => { if (document.visibilityState === "visible" && !S.anime && S.nom) { charger(); if (S.ecran === "suivi") chargerSuivi(); } }, 15000);
+
+/* ---------- écrans et adresses ---------- */
+function montrer(ecran) {
+  S.ecran = ecran;
+  for (const id of ["prenom", "accueil", "lecture", "bilan", "suivi"]) $(id).hidden = id !== ecran;
+  if (ecran !== "lecture") { video.pause(); envoyerVues(); }
+  if (ecran === "accueil") { majAcGrand(); if (acVideo.paused && !acVideo.ended) acVideo.play().catch(majAcGrand); }
+  else acVideo.pause();
+  if (ecran === "accueil") rendreAccueil();
+  if (ecran === "bilan") rendreBilan();
+  if (ecran === "suivi") { rendreSuivi(); chargerSuivi(); }
+  if (ecran === "prenom") setTimeout(() => $("pr-champ").focus(), 50);
+}
+function poserAncre(h) {
+  if (location.hash.replace("#", "") === h) return;
+  S.hashIgnore = h;
+  location.hash = h;
+}
+window.addEventListener("hashchange", () => {
+  const h = location.hash.replace("#", "");
+  if (h === S.hashIgnore) { S.hashIgnore = null; return; }
+  router(h, false);
+});
+function router(h, jouer) {
+  fermerFeuille(true);
+  if (!S.nom) { montrer("prenom"); return; }
+  if (version(h)) ouvrir(h, jouer);
+  else if (h === "bilan") montrer("bilan");
+  else if (h === "suivi" && S.proprio) montrer("suivi");
+  else montrer("accueil");
+}
+function prochaine(depuis) {
+  const i = Math.max(0, VERSIONS.findIndex((v) => v.id === depuis));
+  for (let k = depuis ? 1 : 0; k <= VERSIONS.length; k++) {
+    const v = VERSIONS[(i + k) % VERSIONS.length];
+    if (v.id !== depuis && !etatDe(v.id)) return v.id;
+  }
+  return null;
+}
+function allerA(ecran) { poserAncre(ecran); montrer(ecran); }
+document.querySelectorAll("[data-retour]").forEach((b) => b.addEventListener("click", () => allerA("")));
+
+/* ---------- prénom ---------- */
+$("pr-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const nom = $("pr-champ").value.trim().replace(/\s+/g, " ").slice(0, 40);
+  if (!nom) { $("pr-champ").focus(); return; }
+  const b = $("pr-ok"); b.disabled = true;
+  try {
+    await rpc("visionneuse_bonjour", { p_personne: personne, p_nom: nom, p_appareil: appareil });
+    S.nom = nom; ecrire("visionneuse-nom", nom);
+    noter("visite");
+    charger();
+    router(location.hash.replace("#", ""), false);
+  } catch (err) {
+    toast("Impossible de se connecter pour l'instant. Vérifiez la connexion et réessayez.");
+  } finally { b.disabled = false; }
+});
+$("ac-changer").addEventListener("click", () => { $("pr-champ").value = S.nom; S.nom = ""; ecrire("visionneuse-nom", null); montrer("prenom"); });
+
+/* ---------- accueil : vidéo d'explication ---------- */
+function majAcGrand() {
+  const g = $("ac-grand");
+  g.hidden = !acVideo.paused;
+  g.innerHTML = svg(acVideo.ended ? "rejouer" : "lecture");
+}
+for (const ev of ["play", "pause", "ended"]) acVideo.addEventListener(ev, majAcGrand);
+acVideo.addEventListener("ended", () => noter("intro"));
+$("ac-carte").addEventListener("click", () => {
+  if (acVideo.paused) { if (acVideo.ended) acVideo.currentTime = 0; acVideo.play().catch(majAcGrand); }
+  else acVideo.pause();
+});
+function rendreAccueil() {
+  const faites = VERSIONS.filter((v) => etatDe(v.id)).length;
+  $("ac-cta").textContent = faites === 0 ? "Commencer" : faites < VERSIONS.length ? `Continuer · ${VERSIONS.length - faites} à voir` : "Voir le bilan";
+  $("ac-avance").textContent = `${faites} sur ${VERSIONS.length} versions ont votre avis`;
+  $("ac-bonjour").textContent = S.nom ? `Bonjour ${S.nom}` : "";
+  $("b-suivi").hidden = !S.proprio;
+  const nb = S.suivi.length;
+  $("suivi-nb").textContent = nb; $("suivi-nb").hidden = !nb;
+}
+$("ac-cta").addEventListener("click", () => { acVideo.pause(); const p = prochaine(null); if (p) ouvrir(p, true); else allerA("bilan"); });
+$("ac-versions").addEventListener("click", () => allerA("bilan"));
+$("b-suivi").addEventListener("click", () => allerA("suivi"));
+
+/* ---------- bilan ---------- */
+function rendreBilan() {
+  const n = { ok: 0, revoir: 0, non: 0 };
+  VERSIONS.forEach((v) => { const e = etatDe(v.id); if (e) n[e]++; });
+  const vues = n.ok + n.revoir + n.non;
+  $("bi-titre").innerHTML = vues === VERSIONS.length ? "Merci, <em>c'est tout bon</em>" : "Votre <em>bilan</em>";
+  const c = $("bi-compteurs"); c.textContent = "";
+  for (const [k, lib] of [["ok", "validées"], ["revoir", "à revoir"], ["non", "refusées"]]) {
+    const s = document.createElement("span"); s.className = "etat etat--" + k; s.textContent = `${n[k]} ${lib}`; c.append(s);
+  }
+  const l = $("bi-lignes"); l.textContent = "";
+  for (const v of VERSIONS) {
+    const b = document.createElement("button"); b.type = "button"; b.className = "ligne";
+    const img = document.createElement("span"); img.className = "ligne-img"; fondImage(img, v.poster);
+    const mil = document.createElement("span"); mil.className = "ligne-mil";
+    const nom = document.createElement("span"); nom.className = "ligne-nom"; nom.textContent = `${v.n}. ${v.nom}`;
+    const autres = S.avisTous.filter((a) => a.version === v.id && !a.moi);
+    const qui = document.createElement("span"); qui.className = "ligne-qui";
+    qui.textContent = autres.length ? autres.slice(0, 3).map((a) => `${a.nom} : ${ETATS[a.etat].toLowerCase()}`).join(" · ") + (autres.length > 3 ? ` · +${autres.length - 3}` : "") : "Pas encore d'autre avis";
+    mil.append(nom, puceEtat(etatDe(v.id)), qui);
+    const cm = document.createElement("span"); cm.className = "ligne-comm";
+    const nb = commsDe(v.id).length;
+    cm.innerHTML = svg("bulle"); cm.append(String(nb)); cm.setAttribute("aria-label", `${nb} commentaires`);
+    b.append(img, mil, cm);
+    b.addEventListener("click", () => ouvrir(v.id, true));
+    l.append(b);
+  }
+}
+$("bi-reprendre").addEventListener("click", () => ouvrir(prochaine(null) || VERSIONS[0].id, true));
+$("b-bilan").addEventListener("click", () => allerA("bilan"));
+
+/* ---------- lecture ---------- */
+function ouvrir(id, jouer) {
+  const v = version(id);
+  if (!v) return;
+  const change = S.courante !== id;
+  if (change && S.courante && S.ecran === "lecture" && video.currentTime > 0.5) noter("quitte", S.courante, video.currentTime);
+  S.courante = id;
+  montrer("lecture");
+  poserAncre(id);
+  if (change || !video.getAttribute("src")) { fondImage(carte, v.poster); video.poster = v.poster; video.src = v.video; }
+  rendreTete();
+  entrer();
+  if (jouer) { const p = video.play(); if (p && p.catch) p.catch(() => majGrand()); }
+  majGrand();
+  prechargerSuivante();
+  if (change) { compteur(id).ouvertures++; noter("ouvre", id); }
+}
+let precharge = null;
+function prechargerSuivante() {
+  const p = prochaine(S.courante);
+  if (!p) return;
+  if (!precharge) { precharge = document.createElement("video"); precharge.preload = "auto"; precharge.muted = true; }
+  const src = version(p).video;
+  if (precharge.getAttribute("src") !== src) precharge.src = src;
+}
+function rendreTete() {
+  const v = version(S.courante);
+  if (!v) return;
+  $("lx-titre").textContent = `${v.n}. ${v.nom}`;
+  $("lx-accroche").textContent = v.accroche;
+  const e = etatDe(v.id);
+  const chip = $("lx-etat");
+  chip.className = "etat" + (e ? " etat--" + e : "");
+  chip.textContent = e ? ETATS[e] : "À voir";
+  for (const k of ["ok", "revoir", "non"]) $("d-" + k).setAttribute("aria-pressed", e === k ? "true" : "false");
+  const seg = $("segments"); seg.textContent = "";
+  for (const x of VERSIONS) {
+    const b = document.createElement("button"); b.type = "button";
+    const ex = etatDe(x.id); if (ex) b.className = ex;
+    b.setAttribute("aria-current", x.id === S.courante ? "true" : "false");
+    b.setAttribute("aria-label", `${x.n}. ${x.nom}${ex ? " · " + ETATS[ex] : ""}`);
+    b.append(document.createElement("span"));
+    b.addEventListener("click", () => { if (x.id !== S.courante) ouvrir(x.id, true); });
+    seg.append(b);
+  }
+  const n = commsDe(v.id).length;
+  $("pastille").textContent = n; $("pastille").hidden = !n;
+  document.title = `${v.nom} · Pubs Noël Arnaud Tsamère`;
+}
+function majGrand() {
+  const g = $("grand");
+  g.hidden = !video.paused;
+  g.innerHTML = svg(video.ended ? "rejouer" : "lecture");
+}
+for (const ev of ["play", "pause", "ended"]) video.addEventListener(ev, majGrand);
+video.addEventListener("waiting", () => { $("chargement").hidden = false; });
+for (const ev of ["playing", "canplay", "pause"]) video.addEventListener(ev, () => { $("chargement").hidden = true; });
+function basculerLecture() {
+  if (video.paused) { if (video.ended) video.currentTime = 0; video.play().catch(() => majGrand()); }
+  else video.pause();
+}
+
+/* ---------- carte : toucher pour lire, glisser pour décider ---------- */
+let geste = null;
+const tampons = { ok: $("t-ok"), non: $("t-non"), revoir: $("t-revoir") };
+function opaciteTampons(o) { for (const k in tampons) tampons[k].style.opacity = o[k] || 0; }
+carte.addEventListener("pointerdown", (e) => {
+  if (S.anime || e.button > 0) return;
+  geste = { x: e.clientX, y: e.clientY, t: performance.now(), dx: 0, dy: 0, glisse: false, id: e.pointerId };
+  carte.setPointerCapture(e.pointerId);
+});
+carte.addEventListener("pointermove", (e) => {
+  if (!geste || e.pointerId !== geste.id) return;
+  geste.dx = e.clientX - geste.x; geste.dy = e.clientY - geste.y;
+  if (!geste.glisse && Math.hypot(geste.dx, geste.dy) > 12) geste.glisse = true;
+  if (!geste.glisse) return;
+  const w = carte.offsetWidth, h = carte.offsetHeight;
+  const dy = geste.dy < 0 ? geste.dy : geste.dy * 0.2;
+  carte.style.transition = "none";
+  carte.style.transform = `translate(${geste.dx}px, ${dy}px) rotate(${geste.dx / 22}deg)`;
+  const o = { ok: Math.min(1, Math.max(0, geste.dx / (w * 0.3))), non: Math.min(1, Math.max(0, -geste.dx / (w * 0.3))) };
+  o.revoir = Math.min(1, Math.max(0, -geste.dy / (h * 0.18))) * (1 - Math.max(o.ok, o.non));
+  opaciteTampons(o);
+});
+function finGeste(e, annule) {
+  if (!geste || e.pointerId !== geste.id) return;
+  const g = geste; geste = null;
+  if (!g.glisse) { if (!annule && performance.now() - g.t < 500) basculerLecture(); return; }
+  const w = carte.offsetWidth, h = carte.offsetHeight;
+  if (!annule && g.dx > w * 0.3) decider("ok");
+  else if (!annule && g.dx < -w * 0.3) decider("non");
+  else if (!annule && g.dy < -h * 0.18) decider("revoir");
+  else revenir();
+}
+carte.addEventListener("pointerup", (e) => finGeste(e, false));
+carte.addEventListener("pointercancel", (e) => finGeste(e, true));
+function revenir() {
+  carte.style.transition = reduit ? "none" : "transform 260ms cubic-bezier(.2,.8,.2,1)";
+  carte.style.transform = "";
+  opaciteTampons({});
+}
+function entrer() {
+  opaciteTampons({});
+  carte.style.transition = "none";
+  carte.style.opacity = "0";
+  carte.style.transform = reduit ? "" : "scale(0.95)";
+  void carte.offsetWidth;
+  carte.style.transition = reduit ? "none" : "transform 320ms cubic-bezier(.2,.8,.2,1), opacity 220ms ease";
+  carte.style.opacity = "";
+  carte.style.transform = "";
+}
+async function sortir(etat) {
+  const w = $("scene").offsetWidth, h = $("scene").offsetHeight;
+  const cible = etat === "ok" ? `translate(${w * 1.25}px, 30px) rotate(16deg)`
+    : etat === "non" ? `translate(${-w * 1.25}px, 30px) rotate(-16deg)` : `translate(0, ${-h * 1.05}px)`;
+  carte.style.transition = reduit ? "none" : "transform 300ms cubic-bezier(.4,0,.6,1), opacity 300ms ease";
+  carte.style.transform = cible;
+  carte.style.opacity = "0";
+  await attendre(reduit ? 0 : 300);
+}
+
+/* ---------- décision ---------- */
+function ecrireAvis(id, etat) {
+  if (etat) S.mesAvis[id] = etat; else delete S.mesAvis[id];
+  rendreTete();
+  rpc("visionneuse_donner_avis", { p_personne: personne, p_version: id, p_etat: etat })
+    .then(charger)
+    .catch(() => toast("Votre avis n'a pas pu être enregistré. Réessayez dans un instant."));
+}
+async function decider(etat) {
+  if (S.anime || !S.courante || S.feuille) return;
+  const id = S.courante, avant = etatDe(id);
+  ecrireAvis(id, etat);
+  noter("avis", id, null, etat);
+  video.pause();
+  if (etat === "ok") {
+    S.anime = true;
+    opaciteTampons({ ok: 1 });
+    await sortir("ok");
+    S.anime = false;
+    avancer();
+    toast("Validée", () => annuler(id, avant));
+  } else {
+    revenir();
+    opaciteTampons({ [etat]: 1 });
+    ouvrirFeuille("raison", etat, () => toast(ETATS[etat], () => annuler(id, avant)));
+  }
+}
+function avancer() {
+  const p = prochaine(S.courante);
+  if (p) ouvrir(p, true);
+  else { carte.style.transform = ""; carte.style.opacity = ""; allerA("bilan"); }
+}
+function annuler(id, avant) {
+  ecrireAvis(id, avant);
+  noter("annule", id);
+  ouvrir(id, true);
+}
+$("d-ok").addEventListener("click", () => decider("ok"));
+$("d-non").addEventListener("click", () => decider("non"));
+$("d-revoir").addEventListener("click", () => decider("revoir"));
+$("d-comm").addEventListener("click", () => ouvrirFeuille("libre"));
+
+/* ---------- message avec « Annuler » ---------- */
+let minuteToast = null;
+function toast(texte, action) {
+  const t = $("toast");
+  $("toast-texte").textContent = texte;
+  const b = $("toast-annuler");
+  b.hidden = !action;
+  t.classList.toggle("seul", !action);
+  b.onclick = action ? () => { t.hidden = true; action(); } : null;
+  t.style.bottom = S.ecran === "lecture" ? "" : "24px";
+  t.hidden = false;
+  clearTimeout(minuteToast);
+  minuteToast = setTimeout(() => { t.hidden = true; }, action ? 5000 : 3500);
+}
+
+/* ---------- feuille des commentaires ---------- */
+const feuille = $("feuille"), champ = $("fe-champ");
+function ouvrirFeuille(mode, etat, apres) {
+  if (!S.courante || S.feuille) return;
+  const v = version(S.courante);
+  S.feuille = { mode, etat, apres };
+  video.pause();
+  S.tFige = isFinite(video.duration) ? video.currentTime : null;
+  $("fe-titre").textContent = mode === "raison" ? (etat === "non" ? "Pourquoi non ?" : "Qu'est-ce qu'il faut revoir ?") : "Commentaires";
+  $("fe-sous").textContent = mode === "raison" ? `${v.n}. ${v.nom} · un mot pour Mathys, c'est facultatif` : `${v.n}. ${v.nom}`;
+  champ.placeholder = mode === "raison" ? "Ex. : la transition va trop vite" : "Votre commentaire";
+  $("fe-passer").hidden = mode !== "raison";
+  $("fe-envoyer").disabled = !champ.value.trim();
+  rendreMoment(); rendreCommentaires();
+  $("voile").hidden = false;
+  feuille.hidden = false;
+  void feuille.offsetWidth;
+  feuille.classList.remove("fermee");
+  if (mode === "raison" || !commsDe(S.courante).length) setTimeout(() => { if (S.feuille) champ.focus(); }, reduit ? 0 : 280);
+}
+async function fermerFeuille(sansSuite) {
+  if (!S.feuille) return;
+  const f = S.feuille;
+  S.feuille = null;
+  champ.blur();
+  feuille.classList.add("fermee");
+  $("voile").hidden = true;
+  setTimeout(() => { if (!S.feuille) feuille.hidden = true; }, reduit ? 0 : 280);
+  if (sansSuite || f.mode !== "raison") return;
+  S.anime = true;
+  await sortir(f.etat);
+  S.anime = false;
+  avancer();
+  if (f.apres) f.apres();
+}
+$("fe-fermer").addEventListener("click", () => fermerFeuille(false));
+$("voile").addEventListener("click", () => fermerFeuille(false));
+$("fe-passer").addEventListener("click", () => { champ.value = ""; fermerFeuille(false); });
+let tire = null;
+const poignee = $("poignee");
+poignee.addEventListener("pointerdown", (e) => { tire = { y: e.clientY }; poignee.setPointerCapture(e.pointerId); feuille.style.transition = "none"; });
+poignee.addEventListener("pointermove", (e) => { if (tire) feuille.style.transform = `translateY(${Math.max(0, e.clientY - tire.y)}px)`; });
+const lacher = (e) => {
+  if (!tire) return;
+  const d = e.clientY - tire.y; tire = null;
+  feuille.style.transition = ""; feuille.style.transform = "";
+  if (d > 80) fermerFeuille(false);
+};
+poignee.addEventListener("pointerup", lacher);
+poignee.addEventListener("pointercancel", lacher);
+function rendreMoment() {
+  const z = $("fe-moment"); z.textContent = "";
+  if (S.tFige == null) {
+    if (isFinite(video.duration)) {
+      const b = document.createElement("button"); b.type = "button"; b.className = "lien"; b.textContent = "Ajouter le moment de la vidéo";
+      b.addEventListener("click", () => { S.tFige = video.currentTime; rendreMoment(); });
+      z.append(b);
+    } else z.append("Commentaire sur toute la vidéo");
+    return;
+  }
+  z.append("Au moment");
+  const p = document.createElement("span"); p.className = "puce-temps"; p.append(fmt(S.tFige));
+  const x = document.createElement("button"); x.type = "button"; x.textContent = "×"; x.setAttribute("aria-label", "Commentaire sur toute la vidéo");
+  x.addEventListener("click", () => { S.tFige = null; rendreMoment(); });
+  p.append(x); z.append(p);
+}
+champ.addEventListener("input", () => {
+  champ.style.height = "auto";
+  champ.style.height = Math.min(140, champ.scrollHeight) + "px";
+  $("fe-envoyer").disabled = !champ.value.trim();
+});
+const clavierPhysique = matchMedia("(hover: hover) and (pointer: fine)").matches;
+champ.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && !e.shiftKey && !e.isComposing && clavierPhysique) { e.preventDefault(); $("fe-form").requestSubmit(); }
+});
+$("fe-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const texte = champ.value.trim();
+  if (!texte || !S.feuille) return;
+  $("fe-envoyer").disabled = true;
+  try {
+    await rpc("visionneuse_commenter", { p_personne: personne, p_version: S.courante, p_t: S.tFige == null ? null : Math.round(S.tFige * 10) / 10, p_texte: texte.slice(0, 2000) });
+    noter("commentaire", S.courante, S.tFige);
+    champ.value = ""; champ.style.height = "";
+    await charger();
+    if (S.feuille && S.feuille.mode === "raison") fermerFeuille(false);
+    else { rendreCommentaires(); toast("Commentaire publié"); }
+  } catch (err) {
+    toast("Le commentaire n'a pas pu être publié. Réessayez dans un instant.");
+  } finally {
+    $("fe-envoyer").disabled = !champ.value.trim();
+  }
+});
+function rendreCommentaires() {
+  if (!S.feuille || !S.courante) return;
+  const liste = commsDe(S.courante);
+  const zone = $("fe-fil"); zone.textContent = "";
+  if (!liste.length) {
+    const v = document.createElement("p"); v.className = "fe-vide";
+    v.textContent = S.feuille.mode === "raison" ? "Pas encore de commentaire sur cette version." : "Aucun commentaire pour l'instant.";
+    zone.append(v);
+  }
+  for (const c of liste) {
+    const bloc = document.createElement("div"); bloc.className = "fe-comm" + (c.traite ? " traite" : "");
+    const ini = document.createElement("span"); ini.className = "fe-initiale"; ini.textContent = (c.nom || "?").trim().charAt(0).toUpperCase();
+    const corps = document.createElement("div"); corps.style.minWidth = "0";
+    const tete = document.createElement("div"); tete.className = "fe-tete-comm";
+    const nom = document.createElement("span"); nom.className = "fe-nom"; nom.textContent = c.moi ? `${c.nom} (vous)` : c.nom;
+    tete.append(nom);
+    if (c.t != null) {
+      const tb = document.createElement("button"); tb.type = "button"; tb.className = "fe-temps"; tb.textContent = fmt(c.t);
+      tb.setAttribute("aria-label", `Voir la vidéo à ${fmt(c.t)}`);
+      tb.addEventListener("click", () => { fermerFeuille(true); video.currentTime = c.t; video.pause(); majGrand(); });
+      tete.append(tb);
+    }
+    const dt = document.createElement("span"); dt.className = "fe-date"; dt.textContent = dateCourte(c.cree) + (c.traite ? " · traité" : "");
+    tete.append(dt);
+    const tx = document.createElement("p"); tx.className = "fe-texte"; tx.textContent = c.texte;
+    corps.append(tete, tx);
+    const act = document.createElement("div"); act.className = "fe-actions";
+    if (S.proprio) {
+      const tr = document.createElement("button"); tr.type = "button"; tr.textContent = c.traite ? "Rouvrir" : "Marquer traité";
+      tr.addEventListener("click", () => rpc("visionneuse_traiter", { p_code: S.code, p_id: c.id, p_traite: !c.traite }).then(charger).catch(() => toast("La modification n'a pas pu être enregistrée.")));
+      act.append(tr);
+    }
+    if (c.moi || S.proprio) {
+      const sup = document.createElement("button"); sup.type = "button";
+      const conf = S.confirme === c.id;
+      sup.textContent = conf ? "Confirmer la suppression" : "Supprimer";
+      if (conf) sup.className = "danger";
+      sup.addEventListener("click", () => supprimer(c));
+      act.append(sup);
+    }
+    if (act.childNodes.length) corps.append(act);
+    bloc.append(ini, corps);
+    zone.append(bloc);
+  }
+}
+let minuteConfirme = null;
+function supprimer(c) {
+  if (S.confirme !== c.id) {
+    S.confirme = c.id; clearTimeout(minuteConfirme);
+    minuteConfirme = setTimeout(() => { S.confirme = null; rendreCommentaires(); }, 4000);
+    rendreCommentaires(); return;
+  }
+  S.confirme = null;
+  const appel = c.moi ? rpc("visionneuse_supprimer", { p_personne: personne, p_id: c.id }) : rpc("visionneuse_supprimer_admin", { p_code: S.code, p_id: c.id });
+  appel.then(charger).catch(() => toast("Le commentaire n'a pas pu être supprimé."));
+}
+if (window.visualViewport) {
+  const vv = window.visualViewport;
+  const maj = () => document.documentElement.style.setProperty("--clavier", Math.max(0, window.innerHeight - vv.height - vv.offsetTop) + "px");
+  vv.addEventListener("resize", maj); vv.addEventListener("scroll", maj);
+}
+
+/* ---------- suivi des vues (écrit par chaque visiteur, lu par Mathys avec son code) ---------- */
+const COMPTEURS = {};
+let dernierT = null, dernierEnvoi = 0;
+function compteur(id) {
+  if (!COMPTEURS[id]) COMPTEURS[id] = { max: 0, duree: 0, lectures: 0, fin: 0, temps: 0, ouvertures: 0, sale: false };
+  COMPTEURS[id].sale = true;
+  return COMPTEURS[id];
+}
+function suiviActif() { return !!S.nom && !S.proprio; }
+function noter(e, v, s, a) {
+  if (!suiviActif()) return;
+  rpc("visionneuse_noter", { p_personne: personne, p_e: e, p_v: v || null, p_s: typeof s === "number" && isFinite(s) ? Math.round(s * 10) / 10 : null, p_a: a || null }).catch(() => {});
+  if (e !== "lecture") envoyerVues();
+}
+function envoyerVues() {
+  if (!suiviActif()) return;
+  dernierEnvoi = Date.now();
+  for (const [id, c] of Object.entries(COMPTEURS)) {
+    if (!c.sale) continue;
+    const envoi = { p_personne: personne, p_version: id, p_max: c.max, p_duree: c.duree, p_lectures: c.lectures, p_fin: c.fin, p_temps: Math.round(c.temps * 10) / 10, p_ouvertures: c.ouvertures };
+    c.lectures = 0; c.fin = 0; c.temps = 0; c.ouvertures = 0; c.sale = false;
+    rpc("visionneuse_vue", envoi).catch(() => { const r = compteur(id); r.lectures += envoi.p_lectures; r.fin += envoi.p_fin; r.temps += envoi.p_temps; r.ouvertures += envoi.p_ouvertures; });
+  }
+}
+video.addEventListener("play", () => {
+  if (!S.courante) return;
+  if (video.currentTime < 1) compteur(S.courante).lectures++;
+  dernierT = video.currentTime;
+  noter("lecture", S.courante, video.currentTime);
+});
+video.addEventListener("timeupdate", () => {
+  if (!S.courante || video.paused) return;
+  const c = compteur(S.courante), t = video.currentTime;
+  if (dernierT != null) { const dt = t - dernierT; if (dt > 0 && dt < 1.5) c.temps += dt; }
+  dernierT = t;
+  c.max = Math.max(c.max, Math.round(t * 10) / 10);
+  if (isFinite(video.duration)) c.duree = Math.round(video.duration * 10) / 10;
+  if (Date.now() - dernierEnvoi > 6000) envoyerVues();
+});
+video.addEventListener("seeking", () => { dernierT = null; });
+video.addEventListener("pause", () => { if (S.courante && !video.ended && S.ecran === "lecture") noter("pause", S.courante, video.currentTime); });
+video.addEventListener("ended", () => {
+  if (!S.courante) return;
+  const c = compteur(S.courante);
+  c.fin++; c.max = c.duree || c.max;
+  noter("fin", S.courante);
+});
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") envoyerVues(); });
+window.addEventListener("pagehide", envoyerVues);
+
+const RECITS = {
+  visite: () => "ouvre la page",
+  intro: () => "regarde la vidéo d'explication jusqu'au bout",
+  ouvre: (n) => `ouvre ${n}`,
+  lecture: (n, s) => s > 1 ? `relance ${n} à ${fmt(s)}` : `lance ${n}`,
+  pause: (n, s) => `met ${n} en pause à ${fmt(s)}`,
+  quitte: (n, s) => `quitte ${n} à ${fmt(s)}`,
+  fin: (n) => `regarde ${n} jusqu'au bout`,
+  avis: (n, s, a) => `${a === "ok" ? "valide" : a === "non" ? "refuse" : "met à revoir"} ${n}`,
+  annule: (n) => `annule son avis sur ${n}`,
+  commentaire: (n) => `commente ${n}`,
+};
+async function chargerSuivi() {
+  if (!S.code) return false;
+  try {
+    S.suivi = (await rpc("visionneuse_suivi", { p_code: S.code })) || [];
+    S.proprio = true;
+    if (S.ecran === "suivi") rendreSuivi();
+    if (S.ecran === "accueil") rendreAccueil();
+    return true;
+  } catch (e) {
+    if (/code/.test(e.message)) { S.code = ""; S.proprio = false; ecrire("visionneuse-code", null); toast("Lien de suivi invalide."); }
+    return false;
+  }
+}
+function rendreSuivi() {
+  const z = $("su-liste"); z.textContent = "";
+  const liste = S.suivi.filter((p) => p.visites > 0);
+  if (!liste.length) {
+    const v = document.createElement("p"); v.className = "su-vide";
+    v.textContent = "Personne n'a encore ouvert la page. Dès que quelqu'un l'ouvre, sa progression apparaît ici, vidéo par vidéo.";
+    z.append(v); return;
+  }
+  for (const p of liste) {
+    const bloc = document.createElement("article"); bloc.className = "su-perso";
+    const tete = document.createElement("div"); tete.className = "su-tete";
+    const ini = document.createElement("span"); ini.className = "fe-initiale su-initiale"; ini.textContent = (p.nom || "?").charAt(0).toUpperCase();
+    const id = document.createElement("div");
+    const nom = document.createElement("div"); nom.className = "su-nom"; nom.textContent = p.nom;
+    const info = document.createElement("div"); info.className = "su-info";
+    info.textContent = `${p.visites} visite${p.visites > 1 ? "s" : ""} · dernière le ${dateCourte(p.derniere)}${p.appareil ? " · " + p.appareil : ""}`;
+    id.append(nom, info); tete.append(ini, id); bloc.append(tete);
+    for (const v of VERSIONS) {
+      const vv = (p.vues || {})[v.id];
+      const l = document.createElement("div"); l.className = "su-ligne";
+      const t = document.createElement("span"); t.className = "su-v"; t.textContent = `${v.n}. ${v.nom}`;
+      const av = (p.avis || {})[v.id];
+      const puce = av ? puceEtat(av) : document.createElement("span");
+      const jauge = document.createElement("div"); jauge.className = "su-jauge";
+      const rempli = document.createElement("span");
+      const pc = vv && vv.duree ? Math.min(100, Math.round(100 * vv.max / vv.duree)) : 0;
+      rempli.style.width = pc + "%"; jauge.append(rempli);
+      const det = document.createElement("div"); det.className = "su-detail";
+      if (!vv || (!vv.lectures && !vv.max)) det.textContent = vv && vv.ouvertures ? "ouverte, pas lancée" : "pas encore vue";
+      else det.textContent = (vv.fin ? `vue en entier${vv.fin > 1 ? " ×" + vv.fin : ""}` : `jusqu'à ${fmt(vv.max)} sur ${fmt(vv.duree)} (${pc} %)`)
+        + ` · ${vv.lectures || 1} lecture${(vv.lectures || 1) > 1 ? "s" : ""} · ${fmt(vv.temps)} regardées · ${dateCourte(vv.derniere)}`;
+      l.append(t, puce, jauge, det);
+      bloc.append(l);
+    }
+    const j = document.createElement("details"); j.className = "su-journal";
+    const sm = document.createElement("summary"); sm.textContent = "Journal détaillé";
+    const ol = document.createElement("ol");
+    for (const ev of (p.journal || []).slice(0, 80)) {
+      const li = document.createElement("li");
+      const tm = document.createElement("time"); tm.textContent = dateCourte(ev.t);
+      const ver = version(ev.v);
+      const f = RECITS[ev.e];
+      li.append(tm, f ? f(ver ? `${ver.n}. ${ver.nom}` : "", ev.s || 0, ev.a) : ev.e);
+      ol.append(li);
+    }
+    j.append(sm, ol); bloc.append(j);
+    z.append(bloc);
+  }
+}
+
+/* ---------- raccourcis clavier ---------- */
+document.addEventListener("keydown", (e) => {
+  if (S.feuille) { if (e.key === "Escape") fermerFeuille(false); return; }
+  if (S.ecran !== "lecture" || e.target.closest("textarea, input") || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === "ArrowRight") { e.preventDefault(); decider("ok"); }
+  else if (e.key === "ArrowLeft") { e.preventDefault(); decider("non"); }
+  else if (e.key === "ArrowUp") { e.preventDefault(); decider("revoir"); }
+  else if (e.key === "c" || e.key === "C") { e.preventDefault(); ouvrirFeuille("libre"); }
+  else if (e.key === " ") { e.preventDefault(); basculerLecture(); }
+});
+
+function toutRendre() {
+  if (S.ecran === "accueil") rendreAccueil();
+  if (S.ecran === "bilan") rendreBilan();
+  if (S.ecran === "lecture") rendreTete();
+  if (S.feuille) rendreCommentaires();
+}
+
+/* ---------- démarrage ---------- */
+(async () => {
+  // lien de suivi de Mathys : #suivi=<code> (le code est gardé sur cet appareil et retiré de l'adresse)
+  const m = location.hash.match(/^#suivi=([A-Za-z0-9]+)$/);
+  if (m) { S.code = m[1]; ecrire("visionneuse-code", S.code); history.replaceState(null, "", location.pathname + location.search + "#suivi"); }
+  if (S.code) await chargerSuivi();
+  if (S.nom) {
+    rpc("visionneuse_bonjour", { p_personne: personne, p_nom: S.nom, p_appareil: appareil }).then(() => noter("visite")).catch(() => {});
+    $("pr-champ").value = S.nom;
+  }
+  router(location.hash.replace("#", ""), false);
+  charger();
+})();
+</script>
+</body>
+</html>
