@@ -202,19 +202,26 @@ svg { display: block; }
 
 @media (prefers-reduced-motion: reduce) { .feuille, .d { transition: none; } .chargement { animation-duration: 2s; } }
 
-/* écran prénom (version hors claude.ai : on entre juste son prénom) */
-.prenom { display: grid; align-content: center; padding-block: 24px; }
-.pr-boite { display: grid; gap: 12px; }
-.pr-sur { font: italic 800 15px/1 var(--f-titre); text-transform: uppercase; color: var(--orange); letter-spacing: 0.04em; }
-.pr-titre { font-size: 42px; }
-.pr-texte { margin: 0; color: var(--gris-700); font-size: 16px; max-width: 34ch; }
-#pr-form { display: grid; gap: 10px; margin-top: 10px; }
-.pr-label { font-weight: 700; font-size: 14px; }
-#pr-champ { height: 56px; border-radius: var(--rayon); border: 1px solid var(--gris-300); background: var(--blanc); padding: 0 16px; font: 18px/1 var(--f-texte); color: var(--noir); }
+/* prénom : fenêtre par-dessus l'accueil, qui ne se ferme qu'une fois le prénom entré (sauf pour le modifier) */
+.pr-voile { position: fixed; inset: 0 0 var(--clavier) 0; z-index: 60; display: grid; place-items: center; padding: 16px; background: rgba(15, 15, 15, 0.5); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); animation: pr-fondu 200ms ease both; }
+.pr-boite { width: 100%; max-width: 380px; display: grid; gap: 10px; padding: 22px 18px 18px; border-radius: 16px; background: var(--blanc); box-shadow: 0 18px 50px rgba(0, 0, 0, 0.25); animation: pr-entree 260ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.pr-boite.pousse { animation: pr-pousse 300ms ease; }
+.pr-titre { font-size: 26px; }
+.pr-texte { margin: 0 0 4px; color: var(--gris-700); font-size: 15px; }
+#pr-champ { width: 100%; height: 54px; border-radius: var(--rayon); border: 1px solid var(--gris-300); background: var(--gris-100); padding: 0 16px; font: 18px/1 var(--f-texte); color: var(--noir); }
+#pr-champ::placeholder { color: var(--gris-500); }
 #pr-champ:focus-visible { outline: 2px solid var(--orange); outline-offset: 1px; }
+#pr-ok { min-height: 52px; }
+.pr-erreur { margin: 0; color: #c0392b; font-size: 13.5px; }
+@keyframes pr-fondu { from { opacity: 0; } }
+@keyframes pr-entree { from { opacity: 0; transform: translateY(12px); } }
+@keyframes pr-pousse { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+@media (prefers-reduced-motion: reduce) { .pr-voile, .pr-boite, .pr-boite.pousse { animation: none; } }
 .ac-haut { justify-content: space-between; align-items: center; min-height: 40px; }
-.ac-salut { display: flex; align-items: baseline; gap: 8px; font-weight: 700; font-size: 15px; }
-.ac-salut button { color: var(--gris-600); font-size: 13px; font-weight: 500; text-decoration: underline; }
+.ac-moi { display: inline-flex; align-items: center; gap: 8px; max-width: 70%; height: 40px; padding: 0 12px 0 5px; border-radius: 20px; background: var(--blanc); font: 700 14px/1 var(--f-titre); }
+.ac-moi .initiale { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--orange); color: #fff; display: grid; place-items: center; font: italic 800 13px/1 var(--f-titre); }
+.ac-moi .nom { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ac-moi svg { flex: none; width: 15px; height: 15px; color: var(--gris-600); }
 .fe-initiale { width: 30px; height: 30px; border-radius: 50%; background: var(--noir); color: #fff; display: grid; place-items: center; font: 800 13px/1 var(--f-titre); }
 .su-initiale { width: 36px; height: 36px; background: var(--orange); font-size: 15px; }
 </style>
@@ -222,27 +229,14 @@ svg { display: block; }
 <body>
 
 
-<div class="ecran prenom g" id="prenom" hidden>
-  <div class="borne pr-boite" style="width:100%">
-    <div class="pr-sur">Pubs Noël · Arnaud Tsamère</div>
-    <h1 class="titre-msa pr-titre">Bonjour <em>!</em></h1>
-    <p class="pr-texte">Votre prénom, pour que Mathys sache qui a donné quel avis. Rien d'autre à remplir.</p>
-    <form id="pr-form">
-      <label class="pr-label" for="pr-champ">Prénom</label>
-      <input id="pr-champ" name="prenom" autocomplete="given-name" maxlength="40" placeholder="Ex. : Sylvain" enterkeyhint="go">
-      <button type="submit" class="btn btn--orange btn--plein" id="pr-ok">Continuer</button>
-    </form>
-  </div>
-</div>
-
 <div class="ecran accueil g" id="accueil" hidden>
   <div class="borne ac-haut" style="width:100%">
-    <div class="ac-salut"><span id="ac-bonjour"></span><button type="button" id="ac-changer">Changer</button></div>
+    <button type="button" class="ac-moi" id="ac-moi" hidden aria-label="Modifier votre prénom"><span class="initiale" id="ac-initiale"></span><span class="nom" id="ac-nom"></span><span data-icone="stylo"></span></button>
     <button type="button" class="b-icone" id="b-suivi" hidden aria-label="Suivi des vues (visible par vous seul)"><span data-icone="oeil"></span><span class="pastille" id="suivi-nb" hidden></span></button>
   </div>
   <div class="scene">
     <div class="carte" id="ac-carte">
-      <video id="ac-video" src="media/explication.mp4" poster="media/explication.jpg" playsinline muted autoplay preload="auto"></video>
+      <video id="ac-video" src="media/explication.mp4" poster="media/explication.jpg" playsinline muted preload="auto"></video>
       <div class="grand" id="ac-grand" hidden></div>
     </div>
   </div>
@@ -316,6 +310,16 @@ svg { display: block; }
   </div>
 </div>
 
+<div class="pr-voile" id="prenom" hidden>
+  <form class="pr-boite" id="pr-form" role="dialog" aria-modal="true" aria-labelledby="pr-titre" aria-describedby="pr-texte" novalidate>
+    <h2 class="titre-msa pr-titre" id="pr-titre">Votre <em>prénom</em></h2>
+    <p class="pr-texte" id="pr-texte">Pour savoir qui a donné quel avis.</p>
+    <input id="pr-champ" name="prenom" autocomplete="given-name" autocapitalize="words" maxlength="40" placeholder="Ex. : Thomas" enterkeyhint="go" aria-labelledby="pr-titre">
+    <p class="pr-erreur" id="pr-erreur" role="alert" hidden></p>
+    <button type="submit" class="btn btn--orange btn--plein" id="pr-ok">Continuer</button>
+  </form>
+</div>
+
 <div class="toast" id="toast" hidden><span id="toast-texte"></span><button type="button" id="toast-annuler">Annuler</button></div>
 <div class="voile" id="voile" hidden></div>
 <section class="feuille fermee" id="feuille" hidden role="dialog" aria-modal="true" aria-labelledby="fe-titre">
@@ -364,6 +368,7 @@ const ICONES = {
   retour: '<path d="M15 5.5L8.5 12l6.5 6.5"/>',
   envoyer: '<path d="M12 19V5.5M6 11l6-6 6 6"/>',
   oeil: '<path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
+  stylo: '<path d="M4.5 19.5h3.8L18.6 9.2a2.7 2.7 0 0 0-3.8-3.8L4.5 15.7z"/><path d="M13.3 6.9l3.8 3.8"/>',
   cadenas: '<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/>',
 };
 const svg = (nom) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONES[nom]}</svg>`;
@@ -392,7 +397,7 @@ if (!personne) { personne = uuid(); ecrire("visionneuse-personne", personne); }
 const S = {
   ecran: "", courante: null, nom: lire("visionneuse-nom") || "", code: lire("visionneuse-code") || "", proprio: false,
   mesAvis: {}, avisTous: [], comms: [], suivi: [],
-  feuille: null, tFige: null, confirme: null, anime: false, hashIgnore: null, enLigne: false,
+  feuille: null, modifNom: false, tFige: null, confirme: null, anime: false, hashIgnore: null, enLigne: false,
 };
 const video = $("video"), carte = $("carte"), acVideo = $("ac-video");
 const reduit = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -426,14 +431,13 @@ setInterval(() => { if (document.visibilityState === "visible" && !S.anime && S.
 /* ---------- écrans et adresses ---------- */
 function montrer(ecran) {
   S.ecran = ecran;
-  for (const id of ["prenom", "accueil", "lecture", "bilan", "suivi"]) $(id).hidden = id !== ecran;
+  for (const id of ["accueil", "lecture", "bilan", "suivi"]) $(id).hidden = id !== ecran;
   if (ecran !== "lecture") { video.pause(); envoyerVues(); }
-  if (ecran === "accueil") { majAcGrand(); if (acVideo.paused && !acVideo.ended) acVideo.play().catch(majAcGrand); }
+  if (ecran === "accueil") { majAcGrand(); if (S.nom && $("prenom").hidden && acVideo.paused && !acVideo.ended) acVideo.play().catch(majAcGrand); }
   else acVideo.pause();
   if (ecran === "accueil") rendreAccueil();
   if (ecran === "bilan") rendreBilan();
   if (ecran === "suivi") { rendreSuivi(); chargerSuivi(); }
-  if (ecran === "prenom") setTimeout(() => $("pr-champ").focus(), 50);
 }
 function poserAncre(h) {
   if (location.hash.replace("#", "") === h) return;
@@ -447,7 +451,7 @@ window.addEventListener("hashchange", () => {
 });
 function router(h, jouer) {
   fermerFeuille(true);
-  if (!S.nom) { montrer("prenom"); return; }
+  if (!S.nom) { montrer("accueil"); ouvrirPrenom(false); return; }
   if (version(h)) ouvrir(h, jouer);
   else if (h === "bilan") montrer("bilan");
   else if (h === "suivi" && S.proprio) montrer("suivi");
@@ -464,23 +468,46 @@ function prochaine(depuis) {
 function allerA(ecran) { poserAncre(ecran); montrer(ecran); }
 document.querySelectorAll("[data-retour]").forEach((b) => b.addEventListener("click", () => allerA("")));
 
-/* ---------- prénom ---------- */
+/* ---------- prénom : fenêtre sur l'accueil ---------- */
+// Première visite : la fenêtre ne se ferme qu'une fois le prénom entré. Pour le modifier ensuite, on peut annuler.
+function ouvrirPrenom(modifier) {
+  S.modifNom = modifier;
+  $("pr-champ").value = modifier ? S.nom : "";
+  $("pr-erreur").hidden = true;
+  $("prenom").hidden = false;
+  document.querySelectorAll(".ecran").forEach((el) => { el.inert = true; });
+  setTimeout(() => { $("pr-champ").focus(); if (modifier) $("pr-champ").select(); }, 60);
+}
+function fermerPrenom() {
+  $("prenom").hidden = true;
+  document.querySelectorAll(".ecran").forEach((el) => { el.inert = false; });
+}
+function pousser() {
+  const b = $("pr-form"); b.classList.remove("pousse"); void b.offsetWidth; b.classList.add("pousse");
+  $("pr-champ").focus();
+}
+$("prenom").addEventListener("click", (e) => {
+  if (e.target !== $("prenom")) return;
+  if (S.modifNom) fermerPrenom(); else pousser();
+});
 $("pr-form").addEventListener("submit", async (e) => {
   e.preventDefault();
   const nom = $("pr-champ").value.trim().replace(/\s+/g, " ").slice(0, 40);
-  if (!nom) { $("pr-champ").focus(); return; }
-  const b = $("pr-ok"); b.disabled = true;
+  if (!nom) { pousser(); return; }
+  const b = $("pr-ok"); b.disabled = true; $("pr-erreur").hidden = true;
   try {
     await rpc("visionneuse_bonjour", { p_personne: personne, p_nom: nom, p_appareil: appareil });
+    const premiere = !S.nom;
     S.nom = nom; ecrire("visionneuse-nom", nom);
-    noter("visite");
-    charger();
-    router(location.hash.replace("#", ""), false);
+    fermerPrenom();
+    if (premiere) { noter("visite"); charger(); router(location.hash.replace("#", ""), false); }
+    else { charger(); rendreAccueil(); }
   } catch (err) {
-    toast("Impossible de se connecter pour l'instant. Vérifiez la connexion et réessayez.");
+    $("pr-erreur").textContent = "Connexion impossible pour l'instant. Vérifiez le réseau et réessayez.";
+    $("pr-erreur").hidden = false;
   } finally { b.disabled = false; }
 });
-$("ac-changer").addEventListener("click", () => { $("pr-champ").value = S.nom; S.nom = ""; ecrire("visionneuse-nom", null); montrer("prenom"); });
+$("ac-moi").addEventListener("click", () => ouvrirPrenom(true));
 
 /* ---------- accueil : vidéo d'explication ---------- */
 function majAcGrand() {
@@ -498,7 +525,9 @@ function rendreAccueil() {
   const faites = VERSIONS.filter((v) => etatDe(v.id)).length;
   $("ac-cta").textContent = faites === 0 ? "Commencer" : faites < VERSIONS.length ? `Continuer · ${VERSIONS.length - faites} à voir` : "Voir le bilan";
   $("ac-avance").textContent = `${faites} sur ${VERSIONS.length} versions ont votre avis`;
-  $("ac-bonjour").textContent = S.nom ? `Bonjour ${S.nom}` : "";
+  $("ac-moi").hidden = !S.nom;
+  $("ac-nom").textContent = S.nom;
+  $("ac-initiale").textContent = S.nom ? S.nom.charAt(0).toUpperCase() : "";
   $("b-suivi").hidden = !S.proprio;
   const nb = S.suivi.length;
   $("suivi-nb").textContent = nb; $("suivi-nb").hidden = !nb;
@@ -998,6 +1027,7 @@ function rendreSuivi() {
 
 /* ---------- raccourcis clavier ---------- */
 document.addEventListener("keydown", (e) => {
+  if (!$("prenom").hidden) { if (e.key === "Escape") { if (S.modifNom) fermerPrenom(); else pousser(); } return; }
   if (S.feuille) { if (e.key === "Escape") fermerFeuille(false); return; }
   if (S.ecran !== "lecture" || e.target.closest("textarea, input") || e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.key === "ArrowRight") { e.preventDefault(); decider("ok"); }
